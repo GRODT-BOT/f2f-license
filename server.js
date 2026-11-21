@@ -57,6 +57,12 @@ const PRODUCTS = {
     file: path.join(DATA_DIR, 'licences-hourly.json'),
     privateKey: (process.env.RSA_PRIVATE_KEY_HOURLY || '').replace(/\\n/g, '\n'),
     maxMachines: parseInt(process.env.MAX_MACHINES_HOURLY || process.env.MAX_MACHINES || '1', 10)
+  },
+  radar: {
+    id: 'radar', name: process.env.PRODUCT_RADAR || 'F2FRadar', label: 'F2F Radar', prefix: 'FR',
+    file: path.join(DATA_DIR, 'licences-radar.json'),
+    privateKey: (process.env.RSA_PRIVATE_KEY_RADAR || '').replace(/\\n/g, '\n'),
+    maxMachines: parseInt(process.env.MAX_MACHINES_RADAR || process.env.MAX_MACHINES || '1', 10)
   }
 };
 
@@ -362,6 +368,7 @@ async function admin(req, res, url) {
   if (parts[2] === 'partner-activity' && req.method === 'GET') return adminPartnerActivity(req, res);
   let p = PRODUCTS.ftf;
   if (parts[2] === 'hourly') { p = PRODUCTS.hourly; parts = parts.slice(0, 2).concat(parts.slice(3)); }
+  else if (parts[2] === 'radar') { p = PRODUCTS.radar; parts = parts.slice(0, 2).concat(parts.slice(3)); }
   const db = p.db;
 
   if (parts[2] === 'checks' && req.method === 'GET')
@@ -701,6 +708,7 @@ const ADMIN_HTML = `<!doctype html>
     <nav class="tabs">
       <button id="tab-ftf" onclick="setProduct('ftf')">Flat to Funded</button>
       <button id="tab-hourly" onclick="setProduct('hourly')">MNQ Hourly</button>
+      <button id="tab-radar" onclick="setProduct('radar')">F2F Radar</button>
       <button id="tab-partners" onclick="openPartners()">Partners</button>
     </nav>
     <div style="margin-left:auto"><button class="ghost" onclick="signOut()">Sign out</button></div>
@@ -771,12 +779,13 @@ const ADMIN_HTML = `<!doctype html>
 <script>
 let TOKEN = localStorage.getItem('f2f_admin_token') || '';
 let PRODUCT = localStorage.getItem('f2f_admin_product') || 'ftf';
-function base(){ return PRODUCT === 'hourly' ? '/api/admin/hourly' : '/api/admin'; }
+function base(){ return PRODUCT === 'hourly' ? '/api/admin/hourly' : PRODUCT === 'radar' ? '/api/admin/radar' : '/api/admin'; }
 function setProduct(p){
   PRODUCT = p; localStorage.setItem('f2f_admin_product', p);
   document.getElementById('tab-ftf').className = p === 'ftf' ? 'on' : '';
   document.getElementById('tab-hourly').className = p === 'hourly' ? 'on' : '';
-  document.getElementById('sub').textContent = (p === 'hourly' ? 'MNQ Hourly' : 'Flat to Funded') + ' · licence administration';
+  document.getElementById('tab-radar').className = p === 'radar' ? 'on' : '';
+  document.getElementById('sub').textContent = (p === 'hourly' ? 'MNQ Hourly' : p === 'radar' ? 'F2F Radar' : 'Flat to Funded') + ' · licence administration';
   document.getElementById('tab-partners').className = '';
   show('productView', true); show('partnerView', false);
   if (!document.getElementById('app').hidden) load();
@@ -880,6 +889,7 @@ async function load(){
 function openPartners(){
   document.getElementById('tab-ftf').className = '';
   document.getElementById('tab-hourly').className = '';
+  document.getElementById('tab-radar').className = '';
   document.getElementById('tab-partners').className = 'on';
   document.getElementById('sub').textContent = 'Partners · accounts & activity';
   show('productView', false); show('partnerView', true);
@@ -947,7 +957,7 @@ async function loadActivity(){
   }
 }
 async function togglePaid(product,id,paid){
-  const b = product==='hourly'?'/api/admin/hourly':'/api/admin';
+  const b = product==='hourly'?'/api/admin/hourly':product==='radar'?'/api/admin/radar':'/api/admin';
   try{ await api(b+'/licences/'+id+'/set-paid',{method:'POST',body:JSON.stringify({paid})}); loadActivity(); load(); }
   catch(e){ toast(e.message); }
 }
@@ -2116,6 +2126,7 @@ const server = http.createServer((req, res) => {
 
   if (p === '/api/verify' && req.method === 'POST') return verify(req, res, PRODUCTS.ftf);
   if (p === '/api/hourly/verify' && req.method === 'POST') return verify(req, res, PRODUCTS.hourly);
+  if (p === '/api/radar/verify' && req.method === 'POST') return verify(req, res, PRODUCTS.radar);
   if (p.startsWith('/api/admin/')) {
     if (publicSite) return json(res, 404, { error: 'not found' });
     return admin(req, res, url).catch(err => {
