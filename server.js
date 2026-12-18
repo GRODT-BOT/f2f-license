@@ -2140,7 +2140,7 @@ const server = http.createServer((req, res) => {
                                                licences: PRODUCTS.ftf.db.licences.length,
                                                hourlyLicences: PRODUCTS.hourly.db.licences.length });
   if (p === '/api/readiness' && req.method === 'GET') return apiReadiness(req, res, url);
-  if (p === '/readiness' || p === '/readiness.html') {
+  if (p === '/signal' || p === '/signal/' || p === '/readiness' || p === '/readiness.html') {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     return res.end(READINESS_HTML);
   }
@@ -2151,8 +2151,10 @@ const server = http.createServer((req, res) => {
     return res.end(GOGO_HTML);
   }
   if (p === '/') {
+    // flattofunded.com home page: the indicator store (public/index.html). The nightly signal lives at /signal.
+    if (ftfSite) return serveStatic(res, 'index.html');
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    return res.end(gogoSite ? GOGO_HTML : ftfSite ? READINESS_HTML : ADMIN_HTML);
+    return res.end(gogoSite ? GOGO_HTML : ADMIN_HTML);
   }
   if (p === '/admin' || p === '/admin.html') {
     if (publicSite) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('Not found'); }

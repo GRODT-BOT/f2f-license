@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat to Funded indicators</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='%230c1824'/%3E%3Cpath d='M12.6 11.5h17.6v6.2H19.4v4.2h10v5.8h-10v8.8h-6.8z' fill='%2366e3f2'/%3E%3Crect x='28.2' y='29.5' width='3.4' height='7.8' fill='%234fc9dc'/%3E%3Crect x='32.6' y='25.6' width='3.4' height='11.7' fill='%234fc9dc'/%3E%3Crect x='37' y='20.4' width='3.4' height='16.9' fill='%234fc9dc'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090f;--bg2:#0a0f18;--surf:#0d131e;--line:#1b2534;--line2:#26334a;--ink:#f3f6fa;--mut:#aeb9c7;--dim:#8a96a8;--acc:#4dd8ee;--acc2:#9aeef8;--bear:#f2546b;--head:'Space Grotesk',Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.08;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc2)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid transparent;background:var(--acc);color:#04121a;font:700 15px/1 Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--acc2);color:#04121a}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--ink)}.btn.ghost:hover{border-color:var(--acc);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lead{color:var(--mut);font-size:17px;max-width:640px;text-wrap:pretty}
+.kick{color:var(--acc);font-weight:600;font-size:14px}
+section{padding:96px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86eef8"/><stop offset="1" stop-color="#3fc4d8"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0ef"/><stop offset="1" stop-color="#2a7f8f"/></linearGradient></defs><symbol id="logo" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0c1824" stroke="rgba(77,216,238,.35)" stroke-width="1"/><path d="M12.6 11.5h16a1.6 1.6 0 0 1 1.6 1.6v3a1.6 1.6 0 0 1-1.6 1.6H19.4v4.2h8.4a1.6 1.6 0 0 1 1.6 1.6v2.6a1.6 1.6 0 0 1-1.6 1.6h-8.4v7.2a1.6 1.6 0 0 1-1.6 1.6h-3.6a1.6 1.6 0 0 1-1.6-1.6V13.1a1.6 1.6 0 0 1 1.6-1.6z" fill="url(#lgF)"/><rect x="28.2" y="29.5" width="3.4" height="7.8" rx="1" fill="url(#lgB)"/><rect x="32.6" y="25.6" width="3.4" height="11.7" rx="1" fill="url(#lgB)"/><rect x="37" y="20.4" width="3.4" height="16.9" rx="1" fill="url(#lgB)"/></symbol></svg>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 19px var(--head);letter-spacing:.02em;white-space:nowrap}.brand:hover{color:var(--ink)}
+.brand svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 0 10px rgba(77,216,238,.35))}.brand b{color:var(--acc);font-weight:700}
+nav.main{display:flex;gap:26px}
+nav.main a{color:var(--mut);font-weight:500;font-size:15px}nav.main a:hover{color:var(--ink)}
+.hright{display:flex;align-items:center;gap:12px}
+.lang{display:flex;padding:3px;border:1px solid var(--line2);border-radius:999px}
+.lang button{min-height:38px;min-width:46px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:700 13px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#04121a}
+.hright .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(max-width:980px){nav.main{display:none}}
+@media(max-width:560px){.hright .btn{display:none}.brand span{font-size:16px}}
+</style>
+<header>
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Flat to Funded"><svg aria-hidden="true"><use href="#logo"/></svg><span>FLAT TO <b>FUNDED</b></span></a>
+<nav class="main" aria-label="Main">
+<a href="#indicators" data-i18n="nav1">Indicators</a>
+<a href="#how" data-i18n="nav2">How it works</a>
+<a href="#pricing" data-i18n="nav3">Pricing</a>
+<a href="#faq" data-i18n="nav4">FAQ</a>
+</nav>
+<div class="hright">
+<div class="lang" role="group" aria-label="Language / Idioma">
+<button type="button" id="lang-en" aria-pressed="true">EN</button>
+<button type="button" id="lang-es" aria-pressed="false">ES</button>
+</div>
+<a class="btn" href="#pricing" data-i18n="cta">Get the indicators</a>
+</div>
+</div>
+</header>
+
+<style>
+.hero{padding:72px 0 88px;background:radial-gradient(900px 480px at 80% 25%,rgba(77,216,238,.13),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.hero .tag{font:600 19px var(--head);color:var(--acc);letter-spacing:.06em;margin:22px 0 18px}
+.hero .lead{font-size:18px}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;color:var(--dim);font-size:14px}
+.hero .meta span{display:flex;align-items:center;gap:8px}
+.hero .meta i{width:6px;height:6px;border-radius:9px;background:var(--acc);display:block}
+.win{border:1px solid #22304a;border-radius:14px;overflow:hidden;background:#090e17;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(77,216,238,.07)}
+.win .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:#0c121c;font-size:13px;font-weight:600;color:var(--mut)}
+.win .dots{display:flex;gap:6px}.win .dots i{width:10px;height:10px;border-radius:9px;background:#26324a;display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<p class="kick" data-i18n="h_kick">NinjaTrader 8 indicators for NQ and MNQ futures</p>
+<h1 style="margin-top:16px" data-i18n="h_title">From your first trade to your funded account.</h1>
+<p class="tag" data-i18n="h_tag">TRADE · QUALIFY · GET FUNDED</p>
+<p class="lead" data-i18n="h_lead">The same indicators we use to trade NQ and MNQ and pass prop-firm evaluations. Watch each one work on a NinjaTrader chart, then pick a monthly plan.</p>
+<div class="row">
+<a class="btn" href="#pricing" data-i18n="h_b1">See plans</a>
+<a class="btn ghost" href="#indicators" data-i18n="h_b2">Watch the demos</a>
+</div>
+<div class="meta"><span><i></i><span data-i18n="m1">4 indicators</span></span><span><i></i><span data-i18n="m2">English &amp; Spanish support</span></span><span><i></i><span data-i18n="m3">Cancel anytime</span></span></div>
+</div>
+<div class="win">
+<div class="bar"><span>MNQ · 30 Second · F2F Radar</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="player" data-type="radar" data-hero="1"></div>
+</div>
+</div>
+</section>
+
+<style>
+#indicators{border-top:1px solid var(--line)}
+.shead{display:flex;flex-direction:column;gap:14px;margin-bottom:44px}
+.shead h2{font-size:clamp(32px,4vw,48px);text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:28px}
+.card{display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .body{display:flex;flex-direction:column;gap:14px;padding:24px 26px 26px;flex:1}
+.card .f2f{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--acc)}
+.card h3{font-size:28px;margin-top:-8px}
+.card .d{color:var(--mut);font-size:15px;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:5px 11px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:500;color:var(--mut)}
+.card .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.card .from{font:700 22px var(--head)}.card .from small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.card .foot .btn{min-height:44px;padding:0 18px;font-size:14px}
+.note{margin-top:22px;color:var(--dim);font-size:13px}
+</style>
+<section id="indicators">
+<div class="wrap">
+<div class="shead">
+<p class="kick" data-i18n="i_kick">The indicators</p>
+<h2 data-i18n="i_title">Four tools. Watch each one work before you subscribe.</h2>
+<p class="lead" data-i18n="i_lead">Press play on any chart to see what the indicator draws and when it fires.</p>
+</div>
+<div class="grid" id="cards"></div>
+<p class="note" data-i18n="i_note">Demo animations use simulated price data to show how each indicator behaves. They are not trading results.</p>
+</div>
+</section>
+
+<style>
+.player{display:flex;flex-direction:column;background:#090e17}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.player video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.pctl{display:flex;align-items:center;gap:10px;padding:8px 12px 10px;background:#0b111b}
+.pctl button{width:40px;height:40px;flex:none;border-radius:999px;border:1px solid rgba(77,216,238,.5);background:rgba(7,9,15,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.pctl button.pp{background:var(--acc);border-color:var(--acc)}
+.pctl svg{width:16px;height:16px}
+.pctl input[type=range]{flex:1;accent-color:var(--acc);height:24px;margin:0}
+.pcap{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 16px 0;background:#0b111b;border-top:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:500;text-align:center;line-height:1.4}
+.player:fullscreen .stage{aspect-ratio:auto;flex:1}
+@media(max-width:520px){.pcap{font-size:13px;min-height:58px}}
+</style>
+
+<style>
+#how{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px}
+.step{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--surf)}
+.step b{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(77,216,238,.12);color:var(--acc);font:700 17px var(--head)}
+.step h3{font-size:22px}.step p{color:var(--mut);font-size:15px}
+</style>
+<section id="how">
+<div class="wrap">
+<div class="shead">
+<p class="kick" data-i18n="w_kick">How it works</p>
+<h2 data-i18n="w_title">On your chart in three steps</h2>
+</div>
+<div class="steps">
+<div class="step"><b>1</b><h3 data-i18n="s1t">Choose your plan</h3><p data-i18n="s1d">Starter, Pro or Elite. Pay monthly by card, and cancel anytime.</p></div>
+<div class="step"><b>2</b><h3 data-i18n="s2t">Get your files and license</h3><p data-i18n="s2d">Right after payment you get an email with the download for each indicator and your license key.</p></div>
+<div class="step"><b>3</b><h3 data-i18n="s3t">Import into NinjaTrader 8</h3><p data-i18n="s3d">Tools › Import › NinjaScript Add-On, enter your license key, and add the indicator to your chart.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:20px;padding:32px 28px;border:1px solid var(--line);border-radius:18px;background:var(--surf)}
+.plan.top{border-color:var(--acc);background:linear-gradient(180deg,rgba(77,216,238,.09),var(--surf) 40%);box-shadow:0 0 60px rgba(77,216,238,.12)}
+.plan .badge{position:absolute;top:-13px;left:28px;padding:4px 12px;border-radius:999px;background:var(--acc);color:#04121a;font-size:12px;font-weight:700}
+.plan h3{font-size:26px}.plan .sub{color:var(--mut);font-size:15px;margin-top:6px}
+.price{font:700 52px/1 var(--head)}.price small{font:500 16px Inter,sans-serif;color:var(--mut)}
+.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.plan li{display:flex;gap:10px;color:var(--mut);font-size:15px;line-height:1.5}
+.plan li svg{flex:none;width:18px;height:18px;margin-top:3px}
+.pick{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pick legend{padding:0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+.pick label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:14px;color:var(--mut);cursor:pointer}
+.pick label>svg{width:18px;height:18px;flex:none}.pick input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
+.pick input:disabled+span{opacity:.45}
+.plan .btn{margin-top:auto;width:100%}
+.plan .msg{font-size:13px;color:var(--acc2);min-height:20px;text-align:center}
+.secure{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
+</style>
+<section id="pricing">
+<div class="wrap">
+<div class="shead" style="align-items:center;text-align:center">
+<p class="kick" data-i18n="p_kick">Monthly plans</p>
+<h2 data-i18n="p_title">Pick the plan that fits how you trade</h2>
+<p class="lead" data-i18n="p_lead">Billed monthly. Cancel anytime from your account.</p>
+</div>
+<div class="plans">
+<div class="plan">
+<div><h3>Starter</h3><p class="sub" data-i18n="pl1s">One indicator, your choice.</p></div>
+<p class="price">$60<small data-i18n="mo"> / month</small></p>
+<fieldset class="pick" id="pick-starter"><legend data-i18n="pick1">Choose 1 indicator</legend></fieldset>
+<ul data-list="starter"></ul>
+<button class="btn ghost" type="button" data-plan="starter" data-i18n="buy1">Get Starter</button>
+<p class="msg" aria-live="polite"></p>
+</div>
+<div class="plan">
+<div><h3>Pro</h3><p class="sub" data-i18n="pl2s">Any three indicators.</p></div>
+<p class="price">$130<small data-i18n="mo"> / month</small></p>
+<fieldset class="pick" id="pick-pro"><legend><span data-i18n="pick3">Choose 3 indicators</span> (<span id="pro-count">0</span>/3)</legend></fieldset>
+<ul data-list="pro"></ul>
+<button class="btn ghost" type="button" data-plan="pro" data-i18n="buy2">Get Pro</button>
+<p class="msg" aria-live="polite"></p>
+</div>
+<div class="plan top">
+<span class="badge" data-i18n="best">Best value</span>
+<div><h3>Elite</h3><p class="sub" data-i18n="pl3s">Every Flat to Funded indicator.</p></div>
+<p class="price">$160<small data-i18n="mo"> / month</small></p>
+<fieldset class="pick" id="pick-elite"><legend data-i18n="pickall">All 4 included</legend></fieldset>
+<ul data-list="elite"></ul>
+<button class="btn" type="button" data-plan="elite" data-i18n="buy3">Get Elite</button>
+<p class="msg" aria-live="polite"></p>
+</div>
+</div>
+<p class="secure"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z" fill="none" stroke="#8a96a8" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="secure">Secure card checkout. Your files and license key arrive by email right after payment.</span></p>
+</div>
+</section>
+
+<style>
+#faq{background:var(--bg2);border-top:1px solid var(--line)}
+.faq{display:flex;flex-direction:column;gap:12px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;font:600 17px var(--head);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--acc);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq details p{padding:0 22px 20px;color:var(--mut);font-size:15px}
+</style>
+<section id="faq">
+<div class="wrap">
+<div class="shead"><p class="kick" data-i18n="f_kick">Questions</p><h2 data-i18n="f_title">Before you subscribe</h2></div>
+<div class="faq">
+<details><summary data-i18n="q1">What do I need to use the indicators?</summary><p data-i18n="a1">A Windows computer with NinjaTrader 8. The indicators are built and tested on NQ and MNQ futures charts.</p></details>
+<details><summary data-i18n="q2">How do I receive them?</summary><p data-i18n="a2">After your payment goes through, you get an email with the download for each indicator in your plan and your license key, plus a video showing how to import them.</p></details>
+<details><summary data-i18n="q3">Can I use my license on more than one computer?</summary><p data-i18n="a3">Each license is tied to one computer. If you change computers, message us and we will move it for you.</p></details>
+<details><summary data-i18n="q4">Can I switch plans or cancel?</summary><p data-i18n="a4">Yes. You can upgrade, downgrade or cancel from your account. When you cancel, your indicators keep working until the end of the month you paid for.</p></details>
+<details><summary data-i18n="q5">Do the indicators trade for me?</summary><p data-i18n="a5">No. They are analysis tools that mark signals, levels and volume on your chart. You decide every trade.</p></details>
+</div>
+</div>
+</section>
+
+<style>
+.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;padding:48px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(600px 260px at 12% 0%,rgba(77,216,238,.12),transparent 70%),var(--surf)}
+.band>div:first-child{flex:1 1 440px;display:flex;flex-direction:column;gap:14px}
+.band h2{font-size:clamp(28px,3.2vw,38px);text-wrap:balance}
+.band .row{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:560px){.band{padding:28px 22px}}
+</style>
+<section id="community">
+<div class="wrap">
+<div class="band">
+<div>
+<p class="kick" data-i18n="c_kick">Private community</p>
+<h2 data-i18n="c_title">We don't sell promises. We sell tools to trade with precision.</h2>
+<p class="lead" data-i18n="c_lead">Pro and Elite members join our private group for setup help, tutorials and market updates in English and Spanish.</p>
+</div>
+<div class="row">
+<a class="btn" href="#pricing" data-i18n="c_b1">Join now</a>
+<a class="btn ghost" href="https://wa.me/17866898608" data-i18n="c_b2">Questions? WhatsApp us</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);background:#05070c;padding:48px 0 56px}
+footer .wrap{display:flex;flex-direction:column;gap:24px}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer nav a{color:var(--mut);font-size:14px}
+footer .small{color:var(--dim);font-size:13px;max-width:980px}
+</style>
+<footer>
+<div class="wrap">
+<div class="top">
+<a class="brand" href="#top" aria-label="Flat to Funded"><svg aria-hidden="true" style="width:32px;height:32px"><use href="#logo"/></svg><span style="font-size:17px">FLAT TO <b>FUNDED</b></span></a>
+<nav aria-label="Footer">
+<a href="https://instagram.com/flattofunded">Instagram @flattofunded</a>
+<a href="https://www.tiktok.com/@flattofunded">TikTok @flattofunded</a>
+<a href="https://wa.me/17866898608">WhatsApp +1 786-689-8608</a>
+</nav>
+</div>
+<p class="small" data-i18n="disc">Risk disclosure: Trading futures involves substantial risk of loss and is not suitable for every investor. Flat to Funded indicators are analysis tools for NinjaTrader 8. They are not financial advice and do not promise profits. Demo animations on this page use simulated data, and past performance does not guarantee future results.</p>
+<p class="small">© 2026 Flat to Funded · flattofunded.com</p>
+</div>
+</footer>
+
+<script>
+{
+const IND=[
+{id:'radar',name:'Radar',
+ d:{en:'BUY NOW and SELL NOW signals that wait for the retest, then print CONFIRM with TP1, TP2 and TP3 right on your chart.',es:'Señales COMPRA YA y VENDE YA que esperan el retesteo y luego marcan CONFIRM con TP1, TP2 y TP3 en tu gráfico.'},
+ c:{en:['NQ · MNQ','30-sec & 1-min','Trend cloud'],es:['NQ · MNQ','30 seg y 1 min','Nube de tendencia']},
+ cap:{en:['The trend cloud follows price and turns blue when buyers take control.','BUY NOW fires when price breaks out with the trend.','CONFIRM only prints after the retest holds. That is your entry.','TP1, TP2 and TP3 are drawn for you. Watch price tag them.'],
+      es:['La nube de tendencia sigue el precio y se vuelve azul cuando los compradores toman el control.','COMPRA YA aparece cuando el precio rompe a favor de la tendencia.','CONFIRM solo aparece cuando el retesteo aguanta. Esa es tu entrada.','TP1, TP2 y TP3 se dibujan solos. Mira cómo el precio los alcanza.']}},
+{id:'delta',name:'Delta Candles',
+ d:{en:'See buying versus selling volume inside every candle, so you can tell a real push from a weak one and time your pullback entries.',es:'Ve el volumen de compra contra venta dentro de cada vela, para distinguir un empuje real de uno débil y entrar en los retrocesos.'},
+ c:{en:['Volume delta','1-min & 5-min','Pullbacks'],es:['Delta de volumen','1 min y 5 min','Retrocesos']},
+ cap:{en:['Each candle shows how much was bought (blue) and sold (red).','Strong push: buyers dominate the candles and the delta bars.','On the pullback, the sell volume is small. Sellers are weak.','Buyers step back in. That is the pullback entry.'],
+      es:['Cada vela muestra cuánto se compró (azul) y cuánto se vendió (rojo).','Empuje fuerte: los compradores dominan las velas y las barras de delta.','En el retroceso el volumen de venta es pequeño. Los vendedores están débiles.','Los compradores vuelven a entrar. Esa es la entrada del retroceso.']}},
+{id:'pa',name:'Price Action',
+ d:{en:'The clean price read behind our signals: swing highs and lows, break of structure (BOS), change of character (CHoCH), and red and green order blocks that mark where sellers and buyers stepped in.',es:'La lectura limpia del precio detrás de nuestras señales: máximos y mínimos, ruptura de estructura (BOS), cambio de carácter (CHoCH) y order blocks rojos y verdes que marcan dónde entraron vendedores y compradores.'},
+ c:{en:['Order blocks','BOS · CHoCH','Buy & sell zones'],es:['Order blocks','BOS · CHoCH','Zonas de compra y venta']},
+ cap:{en:['Swings are labeled HH, HL, LH and LL. BOS marks a break in the direction of the trend.','CHoCH: price breaks the other way. The trend is changing.','Red sell zones and green buy zones mark where sellers and buyers stepped in.','Price comes back to a zone and BUY or SELL prints. Broken zones fade.'],
+      es:['Los swings se marcan HH, HL, LH y LL. El BOS marca una ruptura a favor de la tendencia.','CHoCH: el precio rompe en sentido contrario. La tendencia está cambiando.','Las zonas rojas de venta y verdes de compra marcan dónde entraron vendedores y compradores.','El precio regresa a una zona y aparece COMPRA o VENTA. Las zonas rotas se apagan.']}},
+{id:'smrsi',name:'F2F Smart Money RSI',
+ d:{en:'Order blocks, break of structure (BOS) and change of character (CHoCH), combined with RSI 14 and its 14-period average in one indicator.',es:'Order blocks, ruptura de estructura (BOS) y cambio de carácter (CHoCH), junto con el RSI 14 y su promedio de 14 periodos en un solo indicador.'},
+ c:{en:['Order blocks','BOS · CHoCH','5-min & 15-min'],es:['Order blocks','BOS · CHoCH','5 min y 15 min']},
+ cap:{en:['Downtrend. The RSI sits below its average.','CHoCH: price breaks the last lower high. The trend may be turning.','The order block is the last down candle before the move. Pullbacks toward it are buy zones.','BOS confirms the new uptrend, with RSI back above its average.'],
+      es:['Tendencia bajista. El RSI está por debajo de su promedio.','CHoCH: el precio rompe el último máximo más bajo. La tendencia puede estar cambiando.','El order block es la última vela bajista antes del movimiento. Los retrocesos hacia él son zonas de compra.','El BOS confirma la nueva tendencia alcista, con el RSI de nuevo sobre su promedio.']}}
+];
+// Put a real NinjaTrader screen recording here (e.g. 'videos/radar.mp4') and it replaces the animation.
+const VIDEOS={radar:null,delta:null,pa:null,smrsi:null};
+
+const ES={nav1:'Indicadores',nav2:'Cómo funciona',nav3:'Precios',nav4:'Preguntas',cta:'Obtener los indicadores',
+h_kick:'Indicadores para NinjaTrader 8 en futuros NQ y MNQ',h_title:'Desde tu primer trade hasta tu cuenta fondeada.',h_tag:'OPERA · CALIFICA · FONDÉATE',
+h_lead:'Los mismos indicadores que usamos para operar NQ y MNQ y pasar evaluaciones de prop firms. Mira cómo funciona cada uno en un gráfico de NinjaTrader y elige un plan mensual.',
+h_b1:'Ver planes',h_b2:'Ver los demos',m1:'4 indicadores',m2:'Soporte en inglés y español',m3:'Cancela cuando quieras',
+i_kick:'Los indicadores',i_title:'Cuatro herramientas. Míralas funcionar antes de suscribirte.',i_lead:'Dale play a cualquier gráfico para ver qué dibuja el indicador y cuándo se activa.',
+i_note:'Las animaciones usan datos de precio simulados para mostrar cómo funciona cada indicador. No son resultados de trading.',
+w_kick:'Cómo funciona',w_title:'En tu gráfico en tres pasos',s1t:'Elige tu plan',s1d:'Starter, Pro o Elite. Paga mensualmente con tarjeta y cancela cuando quieras.',
+s2t:'Recibe tus archivos y licencia',s2d:'Justo después del pago recibes un correo con la descarga de cada indicador y tu clave de licencia.',
+s3t:'Impórtalos en NinjaTrader 8',s3d:'Tools › Import › NinjaScript Add-On, ingresa tu clave de licencia y agrega el indicador a tu gráfico.',
+p_kick:'Planes mensuales',p_title:'Elige el plan que va con tu forma de operar',p_lead:'Cobro mensual. Cancela cuando quieras desde tu cuenta.',
+pl1s:'Un indicador, el que tú elijas.',pl2s:'Tres indicadores a tu elección.',pl3s:'Todos los indicadores de Flat to Funded.',mo:' / mes',
+pick1:'Elige 1 indicador',pick3:'Elige 3 indicadores',pickall:'Los 4 incluidos',buy1:'Obtener Starter',buy2:'Obtener Pro',buy3:'Obtener Elite',best:'Mejor valor',
+secure:'Pago seguro con tarjeta. Tus archivos y tu clave de licencia llegan por correo justo después del pago.',
+f_kick:'Preguntas',f_title:'Antes de suscribirte',
+q1:'¿Qué necesito para usar los indicadores?',a1:'Una computadora con Windows y NinjaTrader 8. Los indicadores están hechos y probados en gráficos de futuros NQ y MNQ.',
+q2:'¿Cómo los recibo?',a2:'Cuando se aprueba tu pago, recibes un correo con la descarga de cada indicador de tu plan y tu clave de licencia, además de un video que muestra cómo importarlos.',
+q3:'¿Puedo usar mi licencia en más de una computadora?',a3:'Cada licencia está ligada a una computadora. Si cambias de computadora, escríbenos y te la pasamos.',
+q4:'¿Puedo cambiar de plan o cancelar?',a4:'Sí. Puedes subir, bajar o cancelar tu plan desde tu cuenta. Si cancelas, tus indicadores siguen funcionando hasta el final del mes que pagaste.',
+q5:'¿Los indicadores operan por mí?',a5:'No. Son herramientas de análisis que marcan señales, niveles y volumen en tu gráfico. Tú decides cada operación.',
+c_kick:'Comunidad privada',c_title:'No vendemos promesas. Vendemos herramientas para operar con precisión.',c_lead:'Los miembros Pro y Elite entran a nuestro grupo privado para ayuda con la instalación, tutoriales y noticias del mercado en inglés y español.',
+c_b1:'Únete ahora',c_b2:'¿Preguntas? Escríbenos por WhatsApp',
+disc:'Aviso de riesgo: Operar futuros conlleva un riesgo sustancial de pérdida y no es adecuado para todos los inversionistas. Los indicadores de Flat to Funded son herramientas de análisis para NinjaTrader 8. No son asesoría financiera ni prometen ganancias. Las animaciones de esta página usan datos simulados, y los resultados pasados no garantizan resultados futuros.'};
+const UI={en:{play:'Play',pause:'Pause',seek:'Demo position',full:'Full screen',watch:'Watch demo',from:'From',mo:'/ month',choose:'Choose plan',
+  starter:['1 indicator of your choice','License for 1 computer','All updates included','Video tutorials','Email & WhatsApp support'],
+  pro:['Any 3 indicators','License for 1 computer','All updates included','Video tutorials','Private client community','Email & WhatsApp support'],
+  elite:['All 4 indicators, including F2F Smart Money RSI','Every new indicator we release','License for 1 computer','Private client community','Priority support','Tutorials and updates'],
+  need1:'Choose an indicator first.',need3:'Choose 3 indicators first.',soon:'Online checkout is being connected. Message us on WhatsApp to subscribe today.'},
+ es:{play:'Reproducir',pause:'Pausa',seek:'Posición del demo',full:'Pantalla completa',watch:'Ver demo',from:'Desde',mo:'/ mes',choose:'Elegir plan',
+  starter:['1 indicador a tu elección','Licencia para 1 computadora','Todas las actualizaciones','Video tutoriales','Soporte por correo y WhatsApp'],
+  pro:['3 indicadores a tu elección','Licencia para 1 computadora','Todas las actualizaciones','Video tutoriales','Comunidad privada de clientes','Soporte por correo y WhatsApp'],
+  elite:['Los 4 indicadores, incluido F2F Smart Money RSI','Cada indicador nuevo que lancemos','Licencia para 1 computadora','Comunidad privada de clientes','Soporte prioritario','Tutoriales y actualizaciones'],
+  need1:'Primero elige un indicador.',need3:'Primero elige 3 indicadores.',soon:'Estamos conectando el pago en línea. Escríbenos por WhatsApp para suscribirte hoy.'}};
+
+let lang='en';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#4dd8ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// ---------- cards ----------
+const cards=document.getElementById('cards');
+function renderCards(){
+  const u=UI[lang];
+  cards.innerHTML=IND.map(x=>`<article class="card" id="ind-${x.id}">
+<div class="player" data-type="${x.id}"></div>
+<div class="body"><p class="f2f">FLAT TO FUNDED</p><h3>${esc(x.name)}</h3><p class="d">${esc(x.d[lang])}</p>
+<div class="chips">${x.c[lang].map(c=>`<span>${esc(c)}</span>`).join('')}</div>
+<div class="foot"><p class="from"><small>${u.from} </small>$60<small> ${u.mo}</small></p><a class="btn" href="#pricing">${u.choose}</a></div></div></article>`).join('');
+}
+// ---------- plan pickers ----------
+function renderPlans(){
+  const u=UI[lang];
+  document.querySelectorAll('ul[data-list]').forEach(ul=>{ul.innerHTML=u[ul.dataset.list].map(t=>`<li>${CHECK}<span>${esc(t)}</span></li>`).join('')});
+}
+function buildPickers(){
+  const s=document.getElementById('pick-starter'),p=document.getElementById('pick-pro'),e=document.getElementById('pick-elite');
+  s.insertAdjacentHTML('beforeend',IND.map((x,i)=>`<label><input type="radio" name="starter" id="st-${x.id}" value="${x.id}"${i===0?' checked':''}><span>${esc(x.name)}</span></label>`).join(''));
+  p.insertAdjacentHTML('beforeend',IND.map(x=>`<label><input type="checkbox" id="pr-${x.id}" value="${x.id}"><span>${esc(x.name)}</span></label>`).join(''));
+  e.insertAdjacentHTML('beforeend',IND.map(x=>`<label>${CHECK}<span style="color:var(--ink)">${esc(x.name)}</span></label>`).join(''));
+  p.addEventListener('change',proCount);proCount();
+}
+function proCount(){
+  const boxes=[...document.querySelectorAll('#pick-pro input')],n=boxes.filter(b=>b.checked).length;
+  document.getElementById('pro-count').textContent=n;
+  boxes.forEach(b=>{b.disabled=!b.checked&&n>=3});
+}
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
+  const plan=b.dataset.plan,msg=b.nextElementSibling,u=UI[lang];
+  if(plan==='starter'&&!document.querySelector('#pick-starter input:checked')){msg.textContent=u.need1;return}
+  if(plan==='pro'&&document.querySelectorAll('#pick-pro input:checked').length!==3){msg.textContent=u.need3;return}
+  msg.textContent=u.soon; // Stripe Checkout goes here
+}));
+
+// ---------- language ----------
+const I18N=[...document.querySelectorAll('[data-i18n]')];
+I18N.forEach(el=>el.dataset.en=el.textContent);
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  I18N.forEach(el=>{const k=el.dataset.i18n;el.textContent=l==='es'&&ES[k]!=null?ES[k]:el.dataset.en});
+  document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
+  document.getElementById('lang-es').setAttribute('aria-pressed',l==='es');
+  document.querySelectorAll('.plan .msg').forEach(m=>m.textContent='');
+  renderCards();renderPlans();mountPlayers();
+  try{localStorage.setItem('f2f-lang',l)}catch(e){}
+}
+
+// ---------- demo engine ----------
+const C={bull:'#4dd8ee',bear:'#f2546b',grid:'#131b28',mut:'#aeb9c7',ink:'#f3f6fa',orange:'#ff9f43',purple:'#b48cff',gold:'#ffc857'};
+function rng(s){return()=>{s=s*16807%2147483647;return(s-1)/2147483646}}
+function gen(seed,segs){
+  const r=rng(seed),g=()=>(r()+r()+r()-1.5)*1.4;let p=100;const out=[];
+  segs.forEach(([n,dr,v])=>{for(let i=0;i<n;i++){const o=p,c=o+dr+g()*v,h=Math.max(o,c)+Math.abs(g())*v*.45,l=Math.min(o,c)-Math.abs(g())*v*.45;
+    const buy=Math.max(.14,Math.min(.86,.5+(c-o)/(v*3.2)+g()*.06));out.push({o,h,l,c,buy});p=c}});
+  return out;
+}
+const ema=(a,n)=>{const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))};
+function rsi(cl,n=14){const out=[];let ag=0,al=0;for(let i=1;i<cl.length;i++){const d=cl[i]-cl[i-1],gn=Math.max(d,0),ls=Math.max(-d,0);
+  if(i<=n){ag+=gn/n;al+=ls/n}else{ag=(ag*(n-1)+gn)/n;al=(al*(n-1)+ls)/n}out[i]=al===0?100:100-100/(1+ag/al)}out[0]=50;return out}
+const sma=(a,n)=>a.map((_,i)=>{const s=a.slice(Math.max(0,i-n+1),i+1).filter(v=>v!=null);return s.reduce((x,y)=>x+y,0)/s.length});
+const atr=b=>b.reduce((s,x)=>s+x.h-x.l,0)/b.length;
+// NinjaTrader-style autoscale: fit the bars on screen (plus any levels shown), never tighter than minR
+function fit(bars,n,extra,minR){const v=bars.slice(0,Math.max(2,Math.ceil(n)));let lo=Math.min(...v.map(b=>b.l),...extra),hi=Math.max(...v.map(b=>b.h),...extra);
+  if(hi-lo<minR){const m=(hi+lo)/2;lo=m-minR/2;hi=m+minR/2}return[lo,hi]}
+
+function tag(ctx,x,y,t,bg,fg,s){ctx.font=`700 ${11*s}px Inter,sans-serif`;const w=ctx.measureText(t).width+14*s,h=20*s;
+  x=Math.max(4*s,Math.min(x-w/2,ctx.canvas.width-w-4*s));ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x,y,w,h,4*s);ctx.fill();
+  ctx.fillStyle=fg;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,x+7*s,y+h/2+.5)}
+function hline(ctx,x1,x2,y,col,dash,s,w=1){ctx.strokeStyle=col;ctx.lineWidth=w*s;ctx.setLineDash(dash.map(d=>d*s));ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([])}
+function label(ctx,x,y,t,col,s,align='left',size=11){ctx.font=`700 ${size*s}px Inter,sans-serif`;ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(t,x,y)}
+
+// pane: maps bar index & price to pixels. Fixed scale over the whole series so nothing jumps.
+function pane(x,y,w,h,bars,lo,hi,N){const pad=(hi-lo)*.06;lo-=pad;hi+=pad;const st=w/N;return{st,X:i=>x+st*i+st/2,Y:v=>y+(hi-v)/(hi-lo)*h,x,y,w,h}}
+function candles(ctx,P,bars,n,s,mode){
+  const full=Math.floor(n),fr=n-full;
+  for(let i=0;i<Math.min(bars.length,Math.ceil(n));i++){
+    let b=bars[i];if(i===full&&fr>0){const k=fr;b={o:b.o,c:b.o+(b.c-b.o)*k,h:b.o+(b.h-b.o)*Math.min(1,k*1.3),l:b.o-(b.o-b.l)*Math.min(1,k*1.3),buy:b.buy};b.h=Math.max(b.h,b.o,b.c);b.l=Math.min(b.l,b.o,b.c)}
+    const x=P.X(i),up=b.c>=b.o,col=up?C.bull:C.bear;
+    ctx.strokeStyle=col;ctx.lineWidth=1.2*s;ctx.beginPath();ctx.moveTo(x,P.Y(b.h));ctx.lineTo(x,P.Y(b.l));ctx.stroke();
+    const t=P.Y(Math.max(b.o,b.c)),bh=Math.max(P.Y(Math.min(b.o,b.c))-t,1.5*s);
+    if(mode==='delta'){const bw=P.st*.74,sell=bh*(1-b.buy);
+      ctx.fillStyle='rgba(242,84,107,.9)';ctx.fillRect(x-bw/2,t,bw,sell);ctx.fillStyle='rgba(77,216,238,.92)';ctx.fillRect(x-bw/2,t+sell,bw,bh-sell);
+      ctx.strokeStyle=col;ctx.lineWidth=1*s;ctx.strokeRect(x-bw/2,t,bw,bh)}
+    else{const bw=P.st*.62;ctx.fillStyle=col;ctx.fillRect(x-bw/2,t,bw,bh)}
+  }
+}
+function grid(ctx,W,H,s){ctx.strokeStyle=C.grid;ctx.lineWidth=1;for(let i=1;i<8;i++){const x=Math.round(W*i/8)+.5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+  for(let j=1;j<5;j++){const y=Math.round(H*j/5)+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
+
+const DEMOS={
+radar(){const bars=gen(7,[[12,-.34,.8],[6,.02,.55],[24,.44,.8]]),N=bars.length,cl=bars.map(b=>b.c),f=ema(cl,5),sl=ema(cl,13),a=atr(bars);
+  let bi=17;for(let i=16;i<26;i++){if(bars[i].c>bars[i].o&&bars[i].c>sl[i]&&f[i]>sl[i]){bi=i;break}}
+  const ci=bi+3,en=bars[ci].c,tp=[1.3,2.6,3.9].map(k=>en+a*k),stop=en-a*1.6;
+  return(ctx,W,H,s,n)=>{const[lo,hi]=fit(bars,n,n>ci+1?[stop,tp[2]]:[],a*7),P=pane(8*s,16*s,W-70*s,H-32*s,bars,lo,hi,N);
+    for(let i=1;i<Math.min(n,N);i++){const up=f[i]>=sl[i];ctx.fillStyle=up?'rgba(77,216,238,.13)':'rgba(242,84,107,.10)';ctx.beginPath();
+      ctx.moveTo(P.X(i-1),P.Y(f[i-1]));ctx.lineTo(P.X(i),P.Y(f[i]));ctx.lineTo(P.X(i),P.Y(sl[i]));ctx.lineTo(P.X(i-1),P.Y(sl[i-1]));ctx.fill()}
+    candles(ctx,P,bars,n,s);
+    if(n>bi+1)tag(ctx,P.X(bi),P.Y(bars[bi].l)+10*s,lang==='es'?'COMPRA YA':'BUY NOW',C.bull,'#04121a',s);
+    if(n>ci+1){const xr=P.x+P.w;tag(ctx,P.X(ci),P.Y(bars[ci].h)-30*s,'CONFIRM','#e9eef5','#04121a',s);
+      hline(ctx,P.X(ci),xr,P.Y(en),C.mut,[],s);label(ctx,xr+6*s,P.Y(en)+4*s,'ENTRY',C.mut,s,'left',10);
+      hline(ctx,P.X(ci),xr,P.Y(stop),C.bear,[4,4],s);label(ctx,xr+6*s,P.Y(stop)+4*s,'SL',C.bear,s,'left',10);
+      tp.forEach((v,k)=>{let hit=-1;for(let j=ci+1;j<Math.min(n,N);j++)if(bars[j].h>=v){hit=j;break}
+        hline(ctx,P.X(ci),xr,P.Y(v),C.bull,[5,4],s,hit>=0?1.6:1);label(ctx,xr+6*s,P.Y(v)+4*s,'TP'+(k+1)+(hit>=0?' ✓':''),C.bull,s,'left',10)})}
+  }},
+delta(){const bars=gen(21,[[8,.55,1.1],[6,-.42,.9],[12,.62,1.1]]),N=bars.length;
+  const pb=13,ent=14,a=atr(bars);
+  return(ctx,W,H,s,n)=>{const[lo,hi]=fit(bars,n,[],a*6),ph=H*.62,P=pane(14*s,40*s,W-28*s,ph,bars,lo,hi,N);candles(ctx,P,bars,n,s,'delta');
+    const base=H-14*s,dh=Math.max(10*s,base-(P.y+P.h)-18*s);hline(ctx,0,W,base,'#243042',[],s);
+    for(let i=0;i<Math.min(N,Math.ceil(n));i++){const d=(bars[i].buy-.5)*2,hh=Math.abs(d)*dh*(i===Math.floor(n)?n%1:1);ctx.fillStyle=d>=0?'rgba(77,216,238,.8)':'rgba(242,84,107,.8)';
+      ctx.fillRect(P.X(i)-P.st*.3,d>=0?base-hh:base,P.st*.6,hh)}
+    label(ctx,14*s,base-dh-2*s,'DELTA',C.mut,s,'left',10);
+    const li=Math.min(N-1,Math.max(0,Math.ceil(n)-1)),b=bars[li];ctx.fillStyle='rgba(5,8,14,.85)';ctx.beginPath();ctx.roundRect(12*s,10*s,206*s,24*s,6*s);ctx.fill();
+    label(ctx,22*s,27*s,(lang==='es'?'Compra ':'Buy ')+Math.round(b.buy*100)+'%',C.bull,s,'left',12);label(ctx,118*s,27*s,(lang==='es'?'Venta ':'Sell ')+Math.round((1-b.buy)*100)+'%',C.bear,s,'left',12);
+    if(n>pb+1)tag(ctx,P.X(pb),P.Y(bars[pb].l)+10*s,lang==='es'?'RETROCESO':'PULLBACK','#e9eef5','#04121a',s);
+    if(n>ent+1)tag(ctx,P.X(ent),P.Y(bars[ent].h)-30*s,lang==='es'?'ENTRADA':'ENTRY',C.bull,'#04121a',s);
+  }},
+pa(){const bars=gen(187,[[6,-.6,.7],[4,.5,.7],[6,-.6,.7],[4,.45,.7],[8,.7,.7],[4,-.5,.7],[7,.65,.7],[4,-.45,.7],[5,.6,.7]]),N=bars.length,a=atr(bars);
+  const piv=[];for(let i=2;i<N-2;i++){const w=bars.slice(i-2,i+3);if(w.every(b=>b.h<=bars[i].h))piv.push({i,t:'H',v:bars[i].h});else if(w.every(b=>b.l>=bars[i].l))piv.push({i,t:'L',v:bars[i].l})}
+  // order blocks: before a swing low, the last down candle (green buy zone); before a swing high, the last up candle (red sell zone)
+  const OB=piv.map(p=>{const bull=p.t==='L';let k=p.i;while(k>0&&(bull?bars[k].c>=bars[k].o:bars[k].c<=bars[k].o))k--;
+    const z={bull,k,conf:p.i+2.5,top:bars[k].h,bot:bars[k].l,end:N,hit:-1};let away=false;
+    for(let j=p.i+1;j<N;j++){if(bull?bars[j].c<z.bot:bars[j].c>z.top){z.end=j;break}
+      if(bull?bars[j].l>z.top+a*.8:bars[j].h<z.bot-a*.8)away=true; // price must leave the zone before a retest counts
+      if(away&&j>=p.i+3&&z.hit<0&&(bull?bars[j].l<=z.top&&bars[j].c>z.top&&bars[j].c>bars[j].o:bars[j].h>=z.bot&&bars[j].c<z.bot&&bars[j].c<bars[j].o))z.hit=j}
+    return z});
+  // structure: a close through the last confirmed swing is a BOS with the trend, or a CHoCH against it
+  const EV=[];{let tr=0;const used=new Set();for(let j=0;j<N;j++){const cf=piv.filter(p=>p.i+2<j&&!used.has(p)),sh=cf.filter(p=>p.t==='H').pop(),sl=cf.filter(p=>p.t==='L').pop();
+    if(sh&&bars[j].c>sh.v){EV.push({j,from:sh.i,v:sh.v,up:1,kind:tr<0?'CHoCH':'BOS'});tr=1;used.add(sh)}
+    else if(sl&&bars[j].c<sl.v){EV.push({j,from:sl.i,v:sl.v,up:0,kind:tr>0?'CHoCH':'BOS'});tr=-1;used.add(sl)}}}
+  return(ctx,W,H,s,n)=>{const[lo,hi]=fit(bars,n,[],a*7),P=pane(14*s,30*s,W-28*s,H-58*s,bars,lo,hi,N),es=lang==='es',L=[],ok=piv.filter(p=>n>p.i+2.5);
+    OB.filter(z=>n>z.conf).forEach(z=>{const x1=P.X(z.k)-P.st/2,xe=z.end<N&&n>z.end?P.X(z.end):P.x+P.w,y1=P.Y(z.top),y2=P.Y(z.bot),done=z.end<N&&n>z.end;
+      ctx.fillStyle=z.bull?`rgba(34,197,94,${done?.08:.2})`:`rgba(242,84,107,${done?.08:.2})`;ctx.fillRect(x1,y1,xe-x1,y2-y1);
+      ctx.strokeStyle=z.bull?'rgba(34,197,94,.75)':'rgba(242,84,107,.75)';ctx.lineWidth=1*s;ctx.strokeRect(x1,y1,xe-x1,y2-y1);
+      L.push([x1+4*s,Math.min(y1+2*s,y2-16*s),z.bull?(es?'ZONA DE COMPRA':'BUY ZONE'):(es?'ZONA DE VENTA':'SELL ZONE'),z.bull?'#4ade80':'#ff8a9a'])});
+    const ev=EV.filter(e=>n>e.j+1);ev.forEach(e=>hline(ctx,P.X(e.from),P.X(e.j),P.Y(e.v),e.kind==='CHoCH'?C.orange:'#e9eef5',[5,4],s,1.3));
+    candles(ctx,P,bars,n,s);
+    ok.forEach((p,k)=>{const prev=ok.slice(0,k).filter(q=>q.t===p.t).pop();if(!prev)return;
+      const t=p.t==='H'?(p.v>prev.v?'HH':'LH'):(p.v>prev.v?'HL':'LL');label(ctx,P.X(p.i),p.t==='H'?P.Y(p.v)-8*s:P.Y(p.v)+17*s,t,C.mut,s,'center',10)});
+    ev.forEach(e=>{const t=e.kind,c=t==='CHoCH'?C.orange:'#e9eef5',x0=P.X(e.j);ctx.font=`700 ${11*s}px Inter,sans-serif`;const w=ctx.measureText(t).width+10*s,x=Math.max(P.X(e.from)+w/2,x0-w/2-4*s),y=e.up?P.Y(e.v)-19*s:P.Y(e.v)+4*s;
+      ctx.fillStyle='rgba(7,9,15,.85)';ctx.beginPath();ctx.roundRect(x-w/2,y,w,15*s,3*s);ctx.fill();label(ctx,x,y+11.5*s,t,c,s,'center',11)});
+    L.forEach(([x,y,t,c])=>{ctx.font=`700 ${10*s}px Inter,sans-serif`;const w=ctx.measureText(t).width+10*s;ctx.fillStyle='rgba(7,9,15,.8)';ctx.beginPath();ctx.roundRect(x,y,w,15*s,3*s);ctx.fill();label(ctx,x+5*s,y+11*s,t,c,s,'left',10)});
+    OB.forEach(z=>{if(z.hit>=0&&n>z.hit+1)tag(ctx,P.X(z.hit),z.bull?P.Y(bars[z.hit].l)+24*s:P.Y(bars[z.hit].h)-46*s,z.bull?(es?'COMPRA':'BUY'):(es?'VENTA':'SELL'),z.bull?'#22c55e':'#f2546b','#04121a',s)});
+  }},
+smrsi(){const W0=16,all=gen(55,[[W0,-.05,.8],[10,-.42,.8],[4,.05,.6],[9,.56,.8],[4,-.32,.7],[10,.5,.8]]),bars=all.slice(W0),N=bars.length;
+  const r=rsi(all.map(b=>b.c)),rs=sma(r,14),R=r.slice(W0),RS=rs.slice(W0);
+  const lhv=Math.max(...bars.slice(4,13).map(b=>b.h));let ch=-1;for(let i=13;i<N;i++)if(bars[i].c>lhv){ch=i;break}
+  let li=6;for(let i=6;i<19;i++)if(bars[i].l<bars[li].l)li=i;let ob=-1;for(let i=li;i>=4;i--)if(bars[i].c<bars[i].o){ob=i;break}
+  const bosv=Math.max(...bars.slice(14,24).map(b=>b.h));let bos=-1;for(let i=25;i<N;i++)if(bars[i].c>bosv){bos=i;break}
+  const a=atr(bars);
+  return(ctx,W,H,s,n)=>{const[lo,hi]=fit(bars,n,[],a*7),top=H*.66,P=pane(14*s,14*s,W-28*s,top-26*s,bars,lo,hi,N),xr=P.x+P.w;
+    if(ob>=0&&n>ch+1){const y1=P.Y(bars[ob].h),y2=P.Y(bars[ob].l);ctx.fillStyle='rgba(77,216,238,.13)';ctx.fillRect(P.X(ob)-P.st/2,y1,xr-P.X(ob)+P.st/2,y2-y1);
+      ctx.strokeStyle='rgba(77,216,238,.55)';ctx.lineWidth=1*s;ctx.strokeRect(P.X(ob)-P.st/2,y1,xr-P.X(ob)+P.st/2,y2-y1);label(ctx,xr-6*s,y2-5*s,'ORDER BLOCK',C.bull,s,'right',10)}
+    if(ch>=0&&n>ch+1){const y=P.Y(lhv);hline(ctx,P.X(4),P.X(ch),y,C.orange,[5,4],s);label(ctx,(P.X(4)+P.X(ch))/2,y-6*s,'CHoCH',C.orange,s,'center',11)}
+    if(bos>=0&&n>bos+1){const y=P.Y(bosv);hline(ctx,P.X(14),P.X(bos),y,C.ink,[5,4],s);label(ctx,(P.X(14)+P.X(bos))/2,y-6*s,'BOS',C.ink,s,'center',11)}
+    candles(ctx,P,bars,n,s);
+    const rt=top+18*s,rh=H-rt-10*s;ctx.fillStyle='#0b111b';ctx.fillRect(0,top,W,H-top);hline(ctx,0,W,top,'#243042',[],s);
+    const RY=v=>rt+(100-v)/100*rh;[70,30].forEach(v=>hline(ctx,0,W,RY(v),'#2a3648',[3,4],s));
+    const line=(arr,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w*s;ctx.beginPath();for(let i=0;i<Math.min(N,Math.ceil(n));i++){i?ctx.lineTo(P.X(i),RY(arr[i])):ctx.moveTo(P.X(i),RY(arr[i]))}ctx.stroke()};
+    line(RS,C.gold,1.4);line(R,C.purple,1.9);label(ctx,10*s,top+14*s,'RSI 14 · SMA 14',C.mut,s,'left',10);
+  }}
+};
+
+const DUR=15000,REV=.82;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const players=[];
+const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#04121a"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="#04121a"/></svg>',
+  full:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#f3f6fa" stroke-width="2"/></svg>'};
+function mountPlayers(){
+  players.forEach(p=>p.stop());players.length=0;
+  document.querySelectorAll('.player').forEach(el=>{
+    const type=el.dataset.type,u=UI[lang],ind=IND.find(x=>x.id===type);
+    if(VIDEOS[type]){el.innerHTML=`<video src="${esc(VIDEOS[type])}" controls muted playsinline loop preload="metadata"></video>`;return}
+    el.innerHTML=`<div class="stage"><canvas role="img" aria-label="${esc(ind.name)} demo"></canvas></div><p class="pcap" aria-live="off"></p>
+<div class="pctl"><button type="button" class="pp" aria-label="${u.play}">${ICON.play}</button><input type="range" min="0" max="1000" value="0" aria-label="${u.seek}"><button type="button" class="fs" aria-label="${u.full}">${ICON.full}</button></div>`;
+    const cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),pp=el.querySelector('.pp'),rg=el.querySelector('input'),cap=el.querySelector('.pcap'),draw=DEMOS[type]();
+    let t=reduce.matches?DUR*REV:0,playing=false,last=0,raf=0,vis=false,user=false;
+    function frame(){const W=cv.width=Math.round(cv.clientWidth*devicePixelRatio),H=cv.height=Math.round(cv.clientHeight*devicePixelRatio);if(!W||!H)return;
+      const s=Math.max(W/800,.7*devicePixelRatio);ctx.fillStyle='#090e17';ctx.fillRect(0,0,W,H);grid(ctx,W,H,s);
+      const f=Math.min(1,t/(DUR*REV));draw(ctx,W,H,s,Math.max(.05,f*barsOf(type)));
+      const ci=Math.min(3,Math.floor(t/DUR*4));cap.textContent=ind.cap[lang][ci];rg.value=Math.round(t/DUR*1000)}
+    function loop(now){if(!playing)return;t+=Math.min(64,now-last);last=now;if(t>=DUR)t=0;frame();raf=requestAnimationFrame(loop)}
+    function play(){if(playing)return;playing=true;last=performance.now();pp.innerHTML=ICON.pause;pp.setAttribute('aria-label',UI[lang].pause);raf=requestAnimationFrame(loop)}
+    function pause(){playing=false;cancelAnimationFrame(raf);pp.innerHTML=ICON.play;pp.setAttribute('aria-label',UI[lang].play)}
+    pp.addEventListener('click',()=>{user=true;playing?pause():play()});
+    rg.addEventListener('input',()=>{t=rg.value/1000*DUR;frame()});
+    el.querySelector('.fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}});
+    const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce.matches&&!user)play();else if(!vis)pause()},{threshold:.35});io.observe(el);
+    const ro=new ResizeObserver(()=>frame());ro.observe(el);
+    frame();
+    players.push({stop(){pause();io.disconnect();ro.disconnect()}});
+  });
+}
+const NB={radar:42,delta:26,pa:48,smrsi:37};
+function barsOf(t){return NB[t]}
+reduce.addEventListener?.('change',()=>mountPlayers());
+
+document.getElementById('lang-en').addEventListener('click',()=>setLang('en'));
+document.getElementById('lang-es').addEventListener('click',()=>setLang('es'));
+buildPickers();
+let start='en';try{start=localStorage.getItem('f2f-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
+setLang(start);
+}
+</script>
+</body>
+</html>
